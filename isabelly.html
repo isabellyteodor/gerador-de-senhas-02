@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Senhas</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        color:white;
+    }
+
+    .container{
+        background:#1e293b;
+        padding:30px;
+        border-radius:15px;
+        width:400px;
+        box-shadow:0 0 20px rgba(0,0,0,.3);
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .senha-box{
+        display:flex;
+        margin-bottom:20px;
+    }
+
+    .senha-box input{
+        flex:1;
+        padding:12px;
+        border:none;
+        border-radius:8px 0 0 8px;
+        font-size:16px;
+        background:#334155;
+        color:white;
+    }
+
+    .senha-box button{
+        padding:12px 15px;
+        border:none;
+        cursor:pointer;
+        background:#22c55e;
+        color:white;
+        border-radius:0 8px 8px 0;
+        font-weight:bold;
+    }
+
+    .opcao{
+        margin:12px 0;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    input[type="range"]{
+        width:100%;
+        margin-top:10px;
+    }
+
+    .tamanho{
+        text-align:center;
+        margin-top:5px;
+        margin-bottom:15px;
+    }
+
+    .gerar{
+        width:100%;
+        padding:12px;
+        margin-top:15px;
+        border:none;
+        background:#3b82f6;
+        color:white;
+        font-size:16px;
+        border-radius:8px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .gerar:hover{
+        background:#2563eb;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Gerador de Senhas</h1>
+
+    <div class="senha-box">
+        <input type="text" id="senha" readonly>
+        <button onclick="copiarSenha()">Copiar</button>
+    </div>
+
+    <label>Comprimento:</label>
+    <input type="range" id="tamanho" min="4" max="50" value="12">
+    <div class="tamanho">
+        <span id="valorTamanho">12</span> caracteres
+    </div>
+
+    <div class="opcao">
+        <label>Maiúsculas (A-Z)</label>
+        <input type="checkbox" id="maiusculas" checked>
+    </div>
+
+    <div class="opcao">
+        <label>Minúsculas (a-z)</label>
+        <input type="checkbox" id="minusculas" checked>
+    </div>
+
+    <div class="opcao">
+        <label>Números (0-9)</label>
+        <input type="checkbox" id="numeros" checked>
+    </div>
+
+    <div class="opcao">
+        <label>Símbolos (!@#$)</label>
+        <input type="checkbox" id="simbolos" checked>
+    </div>
+
+    <button class="gerar" onclick="gerarSenha()">
+        Gerar Senha
+    </button>
+</div>
+
+<script>
+const tamanho = document.getElementById("tamanho");
+const valorTamanho = document.getElementById("valorTamanho");
+
+tamanho.addEventListener("input", () => {
+    valorTamanho.textContent = tamanho.value;
+});
+
+function gerarSenha() {
+
+    const maiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const minusculas = "abcdefghijklmnopqrstuvwxyz";
+    const numeros = "0123456789";
+    const simbolos = "!@#$%^&*()_+[]{}<>?/|";
+
+    let caracteres = "";
+
+    if(document.getElementById("maiusculas").checked)
+        caracteres += maiusculas;
+
+    if(document.getElementById("minusculas").checked)
+        caracteres += minusculas;
+
+    if(document.getElementById("numeros").checked)
+        caracteres += numeros;
+
+    if(document.getElementById("simbolos").checked)
+        caracteres += simbolos;
+
+    if(caracteres === ""){
+        alert("Selecione pelo menos uma opção!");
+        return;
+    }
+
+    let senha = "";
+
+    for(let i = 0; i < tamanho.value; i++){
+        const indice = Math.floor(Math.random() * caracteres.length);
+        senha += caracteres[indice];
+    }
+
+    document.getElementById("senha").value = senha;
+}
+
+function copiarSenha() {
+    const campoSenha = document.getElementById("senha");
+
+    if(campoSenha.value === ""){
+        alert("Gere uma senha primeiro!");
+        return;
+    }
+
+    navigator.clipboard.writeText(campoSenha.value);
+    alert("Senha copiada!");
+}
+
+gerarSenha();
+</script>
+
+</body>
+</html>
